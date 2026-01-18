@@ -1,0 +1,56 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             x:Class="Avalonia_shipping_thing.PackageCard">
+
+    <Grid Background="#EDEDED" Margin="5">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="120"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ID -->
+        <Label Grid.Row="0" Grid.Column="0" Content="ID:"/>
+        <Label Grid.Row="0" Grid.Column="1" Content="{Binding Id}"/>
+
+        <!-- Name -->
+        <Label Grid.Row="1" Grid.Column="0" Content="Név:"/>
+        <Label Grid.Row="1" Grid.Column="1" Content="{Binding Name}"/>
+
+        <!-- Route -->
+        <Label Grid.Row="2" Grid.Column="0" Content="Útvonal:"/>
+        <Label Grid.Row="2" Grid.Column="1"
+               Content="{Binding FromCity}"/>
+        <Label Grid.Row="2" Grid.Column="2"
+               Content="{Binding ToCity}"/>
+
+        <!-- Status -->
+        <Label Grid.Row="3" Grid.Column="0" Content="Státusz:"/>
+        <Label Grid.Row="3" Grid.Column="1" Content="{Binding Status}"/>
+
+        <!-- Price & Days -->
+        <Label Grid.Row="4" Grid.Column="0" Content="Ár / nap:"/>
+        <Label Grid.Row="4" Grid.Column="1"
+               Content="{Binding Price}"/>
+        <Label Grid.Row="4" Grid.Column="2"
+               Content="{Binding DaysLeft}"/>
+
+        <!-- DELETE -->
+        <Button Grid.Row="0"
+                Grid.Column="2"
+                Content="X"
+                Command="{Binding DeleteCommand}"
+                Margin="5"/>
+    </Grid>
+</UserControl>

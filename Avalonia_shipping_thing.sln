@@ -1,0 +1,39 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36414.22 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Avalonia_shipping_thing", "Avalonia_shipping_thing\Avalonia_shipping_thing.csproj", "{9C0AEC39-75B7-D345-1429-4CC270608DD1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Avalonia_shipping_thing.Android", "Avalonia_shipping_thing.Android\Avalonia_shipping_thing.Android.csproj", "{7987D698-D2B4-C302-B272-A2A31366BA5B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Avalonia_shipping_thing.Desktop", "Avalonia_shipping_thing.Desktop\Avalonia_shipping_thing.Desktop.csproj", "{085EA4E4-76A3-47B5-47D3-746A33EDC63B}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{9C0AEC39-75B7-D345-1429-4CC270608DD1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9C0AEC39-75B7-D345-1429-4CC270608DD1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9C0AEC39-75B7-D345-1429-4CC270608DD1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9C0AEC39-75B7-D345-1429-4CC270608DD1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7987D698-D2B4-C302-B272-A2A31366BA5B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7987D698-D2B4-C302-B272-A2A31366BA5B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7987D698-D2B4-C302-B272-A2A31366BA5B}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{7987D698-D2B4-C302-B272-A2A31366BA5B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7987D698-D2B4-C302-B272-A2A31366BA5B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7987D698-D2B4-C302-B272-A2A31366BA5B}.Release|Any CPU.Deploy.0 = Release|Any CPU
+		{085EA4E4-76A3-47B5-47D3-746A33EDC63B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{085EA4E4-76A3-47B5-47D3-746A33EDC63B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{085EA4E4-76A3-47B5-47D3-746A33EDC63B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{085EA4E4-76A3-47B5-47D3-746A33EDC63B}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {5E19521F-2513-45B0-8C9C-88337F9A48E6}
+	EndGlobalSection
+EndGlobal

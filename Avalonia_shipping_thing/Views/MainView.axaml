@@ -1,0 +1,147 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:Avalonia_shipping_thing.ViewModels"
+             mc:Ignorable="d"
+             d:DesignWidth="1000"
+             d:DesignHeight="700"
+             x:Class="Avalonia_shipping_thing.Views.MainView"
+             x:DataType="vm:MainViewModel">
+
+  <Design.DataContext>
+    <vm:MainViewModel />
+  </Design.DataContext>
+
+  <ScrollViewer>
+    <Grid Margin="10">
+
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="2*" />
+        <ColumnDefinition Width="2*" />
+        <ColumnDefinition Width="3*" />
+      </Grid.ColumnDefinitions>
+
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="Auto"/> 
+        <RowDefinition Height="Auto"/> 
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="Auto"/> 
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="Auto"/> 
+        <RowDefinition Height="Auto"/> 
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="Auto"/> 
+        <RowDefinition Height="Auto"/>
+      </Grid.RowDefinitions>
+
+      <Label Grid.Row="0" Grid.Column="0" Content="Azonosító"/>
+      <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding NewId}"/>
+
+      <Label Grid.Row="1" Grid.Column="0" Content="Csomag neve"/>
+      <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding NewName}"/>
+
+      <Label Grid.Row="2" Grid.Column="0" Content="Feladás dátuma"/>
+      <DatePicker Grid.Row="2" Grid.Column="1"
+                  SelectedDate="{Binding NewPostDate, Mode=TwoWay}"/>
+
+      <Label Grid.Row="3" Grid.Column="0" Content="Feladó város"/>
+      <TextBox Grid.Row="3" Grid.Column="1" Text="{Binding NewFromCity}"/>
+
+      <Label Grid.Row="4" Grid.Column="0" Content="Címzett város"/>
+      <TextBox Grid.Row="4" Grid.Column="1" Text="{Binding NewToCity}"/>
+
+      <Label Grid.Row="5" Grid.Column="0" Content="Állapot"/>
+      <ComboBox Grid.Row="5" Grid.Column="1"
+                ItemsSource="{Binding Statuses}"
+                SelectedItem="{Binding NewStatus}"/>
+
+      <Label Grid.Row="6" Grid.Column="0" Content="Ár (Ft)"/>
+      <TextBox Grid.Row="6" Grid.Column="1" Text="{Binding NewPrice}"/>
+
+      <Label Grid.Row="7" Grid.Column="0" Content="Napok hátra"/>
+      <TextBox Grid.Row="7" Grid.Column="1" Text="{Binding NewDaysLeft}"/>
+
+      <Button Grid.Row="8" Grid.Column="0" Grid.ColumnSpan="2"
+              Content="Csomag hozzáadása"
+              Margin="0,10,0,0"
+              Command="{Binding AddPackageCommand}"/>
+
+      <Label Grid.Row="0" Grid.Column="2" Content="Csomagok"/>
+
+      <ScrollViewer Grid.Row="1" Grid.Column="2" Grid.RowSpan="7">
+        <ListBox ItemsSource="{Binding Packages}"
+                 SelectedItem="{Binding SelectedPackage}"/>
+      </ScrollViewer>
+
+      <Label Grid.Row="8" Grid.Column="2"
+             Content="Kiválasztott csomag szerkesztése"
+             Margin="0,10,0,0"/>
+
+      <Grid Grid.Row="9" Grid.Column="2">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto"/>
+          <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+
+        <Grid.RowDefinitions>
+          <RowDefinition/>
+          <RowDefinition/>
+          <RowDefinition/>
+          <RowDefinition/>
+          <RowDefinition/>
+        </Grid.RowDefinitions>
+
+        <Label Grid.Row="0" Grid.Column="0" Content="Név"/>
+        <TextBox Grid.Row="0" Grid.Column="1"
+                 Text="{Binding SelectedPackage.Name}"/>
+
+        <Label Grid.Row="1" Grid.Column="0" Content="Címzett város"/>
+        <TextBox Grid.Row="1" Grid.Column="1"
+                 Text="{Binding SelectedPackage.ToCity}"/>
+
+        <Label Grid.Row="2" Grid.Column="0" Content="Állapot"/>
+        <ComboBox Grid.Row="2" Grid.Column="1"
+                  ItemsSource="{Binding Statuses}"
+                  SelectedItem="{Binding SelectedPackage.Status}"/>
+
+        <Label Grid.Row="3" Grid.Column="0" Content="Ár"/>
+        <TextBox Grid.Row="3" Grid.Column="1"
+                 Text="{Binding SelectedPackage.Price}"/>
+
+        <Label Grid.Row="4" Grid.Column="0" Content="Napok hátra"/>
+        <TextBox Grid.Row="4" Grid.Column="1"
+                 Text="{Binding SelectedPackage.DaysLeft}"/>
+      </Grid>
+
+      <Button Grid.Row="10" Grid.Column="2"
+              Content="Módosítások mentése"
+              Margin="0,10,0,0"
+              Command="{Binding SaveEditCommand}"/>
+
+      <StackPanel Grid.Row="11" Grid.ColumnSpan="3"
+                  Orientation="Horizontal"
+                  Margin="0,15,0,0">
+
+        <Label Content="Mentési szűrő:" VerticalAlignment="Center"/>
+
+        <ComboBox Width="200"
+                  ItemsSource="{Binding Statuses}"
+                  SelectedItem="{Binding SaveFilterStatus}"
+                  Margin="10,0"/>
+
+        <Button Content="Mentés"
+                Command="{Binding SaveCommand}"
+                Margin="10,0"/>
+
+        <Button Content="Betöltés"
+                Command="{Binding LoadCommand}"
+                Margin="10,0"/>
+      </StackPanel>
+
+    </Grid>
+  </ScrollViewer>
+</UserControl>
